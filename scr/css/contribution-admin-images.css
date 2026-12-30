@@ -1,0 +1,19 @@
+.contribution-admin-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:16px;margin-top:16px}
+.contribution-admin-images figure{min-width:0;margin:0}.contribution-admin-images button{width:100%;padding:8px;background:#f6f0e9;border:1px solid #decec0;border-radius:8px;cursor:zoom-in}.contribution-admin-images img{display:block;width:100%;height:150px;object-fit:contain}.contribution-admin-images figcaption{font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.contribution-image-dialog{max-width:94vw;width:min(1000px,94vw);max-height:94vh;padding:16px;border:1px solid #d8c5b5;border-radius:12px;background:#fffdf9}
+.contribution-image-dialog::backdrop{background:#1e130ddb}.contribution-image-dialog img{display:block;max-width:100%;max-height:72vh;object-fit:contain;margin:auto}.contribution-image-dialog .image-close{display:block;margin:0 0 14px auto;padding:9px 15px;background:#7e2112;color:white;border:0;border-radius:6px;cursor:pointer}.contribution-image-dialog p{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.contribution-admin-feedback{padding:14px;border:1px solid #e4d8cc;border-radius:8px;background:#fffdf9}
+.contribution-admin-feedback textarea{border:1px solid #d4c2b7;border-radius:6px;padding:10px;background:#fff}
+.contribution-admin-hint{font-size:13px;line-height:1.6;color:#5c4b44}
+.contribution-approved-delete-opt{padding:10px 12px;border:1px solid #e5b8a8;border-radius:6px;background:#fff5f2;font-size:13px;line-height:1.5;color:#5a1f16}
+.contribution-approved-delete-opt input[type="checkbox"]{margin-top:3px;flex-shrink:0}
+.contrib-mail-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5}
+.contrib-mail-badge.is-sent{background:#dcfce7;color:#166534}
+.contrib-mail-badge.is-failed{background:#fee2e2;color:#991b1b}
+.contrib-mail-badge.is-pending{background:#fef3c7;color:#92400e}
+.contrib-mail-badge.is-none{background:#f3f4f6;color:#4b5563}
+.contrib-mail-error{color:#991b1b;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.contrib-deleted-tag{color:#9a3412;font-size:12px}
+.contrib-no-action{color:#9ca3af}
+.contribution-detail-notifications{display:grid;gap:10px}
+.contrib-notif-card{padding:12px;border:1px solid #e4d8cc;border-radius:8px;background:#faf7f4;font-size:13px}

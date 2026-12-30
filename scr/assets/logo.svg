@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" fill="none">
+  <rect width="40" height="40" x="10" y="10" rx="8" fill="#9E3827"/>
+  <!-- Cultural heritage bronze drum geometric star motif -->
+  <path d="M30 18 L33 27 L42 30 L33 33 L30 42 L27 33 L18 30 L27 27 Z" fill="#F8F7F3"/>
+  <circle cx="30" cy="30" r="3" fill="#9E3827"/>
+  <circle cx="30" cy="30" r="8" stroke="#F8F7F3" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="60" y="31" font-family="'Be Vietnam Pro', 'Inter', sans-serif" font-weight="700" font-size="17" fill="#1F1F1F" letter-spacing="1.5">DI SẢN SỐ</text>
+  <text x="60" y="44" font-family="'Be Vietnam Pro', 'Inter', sans-serif" font-weight="500" font-size="9.5" fill="#666666" letter-spacing="0.5">TƯ LIỆU VĂN HÓA DÂN TỘC</text>
+</svg>

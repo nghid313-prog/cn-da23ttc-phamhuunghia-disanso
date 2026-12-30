@@ -1,0 +1,59 @@
+{
+  "uploads/image/a2bb9726815e2fa1009e944178ca6312.jpg": {
+    "id": 18,
+    "title": "Ngo junk of the Khmer people (Tuk ngo).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Ngo_junk_of_the_Khmer_people_%28Tuk_ngo%29.jpg",
+    "author": "NamHyHoangPhong",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "Ghe Ngo của người Khmer, Việt Nam, ảnh ngày 24/12/2008. Minh họa loại ghe; không phải ảnh cuộc đua năm 2026.",
+    "source": "https://commons.wikimedia.org/wiki/File:Ngo_junk_of_the_Khmer_people_(Tuk_ngo).jpg",
+    "sha256": "a2bb9726815e2fa1009e944178ca6312608805da1fb29baae2f9d1a1b4169576",
+    "path": "uploads/image/a2bb9726815e2fa1009e944178ca6312.jpg",
+    "bytes": 941517,
+    "changes": "Giữ nguyên tệp gốc; thẻ và ảnh bìa có thể cắt khung bằng CSS.",
+    "verified_date": "2026-11-25"
+  },
+  "uploads/image/235e4e6056fc3d0864e4560e39c4d993.jpg": {
+    "id": 20,
+    "title": "Goi banh chung.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Goi_banh_chung.jpg",
+    "author": "Lưu Ly",
+    "license": "Public domain — tác giả hiến tặng",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Goi_banh_chung.jpg#Licensing",
+    "caption": "Một gia đình gói bánh chưng chuẩn bị Tết, ảnh ngày 23/01/2006.",
+    "source": "https://commons.wikimedia.org/wiki/File:Goi_banh_chung.jpg",
+    "sha256": "235e4e6056fc3d0864e4560e39c4d9939bf1b6682ba02d26544fd443e4d718cb",
+    "path": "uploads/image/235e4e6056fc3d0864e4560e39c4d993.jpg",
+    "bytes": 90313,
+    "changes": "Giữ nguyên tệp gốc; thẻ và ảnh bìa có thể cắt khung bằng CSS.",
+    "verified_date": "2026-11-25"
+  },
+  "uploads/image/3bc704e4246d9414eec7b0ba6c1d09ff.jpg": {
+    "id": 22,
+    "title": "Color (29162525).jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Color_%2829162525%29.jpeg",
+    "author": "Mark Le (Markle)",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "caption": "Ảnh minh họa Tết Nguyên tiêu tại Chợ Lớn, TP.HCM, ngày 24/02/2013; không phải ảnh lễ hội tại Trà Cú được nói đến trong bài.",
+    "source": "https://commons.wikimedia.org/wiki/File:Color_(29162525).jpeg",
+    "sha256": "3bc704e4246d9414eec7b0ba6c1d09ffab5385fbdb1a0f8a9d8d4342eba6ee2c",
+    "path": "uploads/image/3bc704e4246d9414eec7b0ba6c1d09ff.jpg",
+    "bytes": 858968,
+    "changes": "Giữ nguyên tệp gốc; thẻ và ảnh bìa có thể cắt khung bằng CSS.",
+    "verified_date": "2026-11-25"
+  },
+  "uploads/image/2526b67007459d48ef5f8552221c830d.jpg": {
+    "status": "unverified",
+    "caption": "Chưa xác minh được nguồn ảnh, tác giả và quyền tái sử dụng. Tệp có sẵn trong hồ sơ; chưa gán giấy phép."
+  },
+  "uploads/image/0b33fcda4ccd3312d9d4cd9b5cf49447.jpg": {
+    "status": "unverified",
+    "caption": "Chưa xác minh được nguồn ảnh, tác giả và quyền tái sử dụng. Tệp có sẵn trong hồ sơ; chưa gán giấy phép."
+  },
+  "uploads/audio/501e64eec44a084efa9d49dbc7f11f39.mp3": {
+    "status": "unverified",
+    "caption": "MP3 Rô-băm: chưa xác minh được nguồn, người tạo, quyền sử dụng hoặc phương thức thu âm; chưa đủ bằng chứng để xác định là ghi âm thực địa hay giọng đọc tổng hợp."
+  }
+}

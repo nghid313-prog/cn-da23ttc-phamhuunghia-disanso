@@ -1,0 +1,7 @@
+.qr-languages { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:1.5rem; }
+.qr-languages button { border:1px solid #b89c96; border-radius:.65rem; padding:.75rem 1.4rem; min-height:48px; font-weight:600; }
+.qr-languages button[aria-pressed="true"] { background:#ffb4a6; color:#361108; border-color:#ffb4a6; }
+.qr-languages button:focus-visible { outline:3px solid #ffb871; outline-offset:3px; }
+#qr-result [hidden], [hidden] { display:none !important; }
+#qr-result { overflow-wrap:anywhere; }
+#qr-narration { margin-top:1.5rem; }

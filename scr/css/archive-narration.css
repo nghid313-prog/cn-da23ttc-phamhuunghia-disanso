@@ -1,0 +1,92 @@
+.heritage-narration {
+  margin: 1.25rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #dec0ba;
+  border-radius: 1rem;
+  background: #fff7f2;
+  color: #3f211b;
+}
+.heritage-narration .narration-title {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.heritage-narration .narration-caption {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+.heritage-narration .narration-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.heritage-narration .narration-languages button[aria-pressed="true"] {
+  background: #9e3827;
+  border-color: #9e3827;
+  color: #fff;
+}
+.heritage-narration .narration-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.heritage-narration button {
+  min-height: 44px;
+  padding: .65rem .9rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  font-weight: 600;
+}
+.heritage-narration .narration-primary {
+  background: #9e3827;
+  border-color: #9e3827;
+  color: #fff;
+}
+.heritage-narration button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+.heritage-narration .narration-status {
+  min-height: 1.5rem;
+  margin: .9rem 0 0;
+  line-height: 1.5;
+}
+.heritage-narration .narration-transcript {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+}
+.heritage-narration .narration-transcript h3 {
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+.heritage-narration .narration-transcript p {
+  white-space: pre-line;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.heritage-narration--dark {
+  border-color: #a58b86;
+  background: #382924;
+  color: #f9e9e3;
+}
+.heritage-narration--dark .narration-primary {
+  background: #ffb4a6;
+  border-color: #ffb4a6;
+  color: #3f0300;
+}
+.heritage-narration--dark .narration-languages button[aria-pressed="true"] {
+  background: #ffb4a6;
+  border-color: #ffb4a6;
+  color: #3f0300;
+}
+@media (max-width: 600px) {
+  .heritage-narration .narration-primary {
+    width: 100%;
+  }
+  .heritage-narration button:not(.narration-primary) {
+    flex: 1 1 calc(33.333% - .6rem);
+  }
+}

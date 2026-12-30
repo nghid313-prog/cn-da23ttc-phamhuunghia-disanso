@@ -1,0 +1,63 @@
+{
+  "https://vtv.vn/video/v-viet-nam-nghe-thuat-ro-bam-cua-nguoi-khmer-548874.htm": {
+    "title": "V - Việt Nam: Nghệ thuật Rô-băm của người Khmer",
+    "publisher": "VTV",
+    "channel": "VTV.vn",
+    "published_date": "2022-03-09",
+    "published_display": "09/03/2022",
+    "scope": "Giới thiệu nghệ thuật Rô-băm của người Khmer; video đăng năm 2022.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true
+  },
+  "https://vtv.vn/video/dua-ghe-ngo-651804.htm": {
+    "title": "Giải đua ghe Ngo Sóc Trăng năm 2023",
+    "publisher": "VTV",
+    "channel": "VTV.vn",
+    "published_date": "2023-11-26",
+    "published_display": "26/11/2023",
+    "scope": "Giải đua tại Sóc Trăng năm 2023, minh họa hoạt động đua ghe Ngo; không phải giải đua năm 2026.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true
+  },
+  "https://vtv.vn/video/giu-hon-van-hoa-khmer-qua-nhung-mua-trang-108702972.htm": {
+    "title": "Giữ hồn văn hóa Khmer qua những mùa trăng",
+    "publisher": "VTV",
+    "channel": "VTV.vn",
+    "published_date": "2026-11-24",
+    "published_display": "24/11/2026",
+    "scope": "Lễ Ok Om Bok tại chùa Khleng, TP Cần Thơ, trong phóng sự đăng ngày 24/11/2026; minh họa thực hành của cộng đồng Khmer tại địa điểm này.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true
+  },
+  "https://vtv.vn/video/tet-ket-noi-716878.htm": {
+    "title": "Tết kết nối mọi người",
+    "publisher": "VTV",
+    "channel": "VTV.vn",
+    "published_date": "2025-01-22",
+    "published_display": "22/01/2025",
+    "scope": "Minh họa phong tục Tết cổ truyền qua gói bánh chưng và sinh hoạt gia đình, làng xóm; không phải lịch tổ chức Tết năm 2026.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true
+  },
+  "https://vtv9.vtv.vn/video/le-hoi-nguyen-tieu-cua-cong-dong-nguoi-hoa-tai-thanh-pho-ho-chi-minh": {
+    "title": "Lễ hội Nguyên tiêu của cộng đồng người Hoa tại TP. Hồ Chí Minh",
+    "publisher": "VTV",
+    "channel": "VTV9",
+    "published_date": null,
+    "published_display": null,
+    "scope": "Minh họa lễ hội Nguyên tiêu của người Hoa tại TP.HCM, xuân Ất Tỵ 2025; không phải lễ hội tại Trà Cú được giới thiệu trong bài.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true
+  },
+  "https://thvl.vn/khai-mac-le-hoi-cung-bien-my-long-nam-2026-ban-tin-trua-11h-23-6-2026.html": {
+    "title": "Khai mạc Lễ hội Cúng biển Mỹ Long năm 2026 | Bản Tin Trưa (11h – 23/6/2026)",
+    "publisher": "THVL",
+    "channel": "Báo và phát thanh, truyền hình Vĩnh Long",
+    "published_date": "2026-06-23",
+    "published_display": "23/06/2026",
+    "scope": "Bản tin trưa ngày 23/06/2026 có phần khai mạc Lễ hội Cúng biển Mỹ Long năm 2026; video còn gồm các tin thời sự khác. Đây là bản tin về kỳ tổ chức năm 2026, không thay cho lịch lễ hội hằng năm.",
+    "checked_date": "2026-11-25",
+    "playback_verified": true,
+    "verification_basis": "Mở trang THVL, bấm phát trình nhúng và xem các khung hình bằng thao tác tua bàn phím tại nguồn."
+  }
+}
