@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Backups, QA artifacts & temporary archives
+_private_backups/
+deliverables/
+*.log
+*.zip
+
+# Uploaded media (keep directory structure and .htaccess rules)
+uploads/*/*
+!uploads/*/.htaccess
+!uploads/*/.gitkeep
+!uploads/avatars/
+uploads/avatars/*
+!uploads/avatars/.htaccess
+!uploads/avatars/.gitkeep
+!uploads/avatars/approved/
+uploads/avatars/approved/*
+!uploads/avatars/approved/.htaccess
+!uploads/avatars/approved/.gitkeep
