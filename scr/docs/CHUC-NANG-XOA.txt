@@ -1,0 +1,19 @@
+XÓA TƯ LIỆU, DÂN TỘC VÀ CHỦ ĐỀ – 27/11/2026
+
+Chỉ tài khoản admin được xóa. Nút Xóa riêng với Sửa/Ẩn; có trong danh sách và trong form tư liệu. Hộp xác nhận nêu tên và hậu quả. Hủy không gửi DELETE.
+
+Dân tộc/Chủ đề: Xóa vĩnh viễn bản ghi khi không có bất kỳ tư liệu tham chiếu nào (kể cả nháp, bài ẩn hoặc bị từ chối). Khi có tham chiếu, nút bị khóa và API trả 409, yêu cầu chuyển hoặc xóa tư liệu trước. Không xóa dây chuyền tư liệu. Ảnh danh mục giữ trong uploads để tránh mất tệp tái sử dụng. Ẩn vẫn là thao tác riêng (PUT), theo quy tắc hiện có.
+
+Tư liệu: transaction khóa bản ghi, lưu dấu token QR, xóa tư liệu. FK CASCADE hiện có xử lý tep_dinh_kem, tu_lieu_yeu_thich, nhat_ky_kiem_duyet, qr_registry và nhat_ky_quet_qr. Không đổi FK danh mục. Sau commit mới dọn tệp do ứng dụng đặt tên ngẫu nhiên; quét tham chiếu chuỗi/JSON trong schema để giữ tệp còn dùng chung. Tệp ngoài uploads hoặc không thuộc quy tắc tên quản lý được giữ. Nếu lỗi dọn tệp, giữ tệp và ghi log, không làm mất tham chiếu DB khác.
+
+QR đã xóa: bảng qr_tu_lieu_da_xoa chỉ giữ token công khai và ngày xóa, không chứa ID tư liệu mồ côi. Trang tra-cuu-qr.php và API trả 410 với câu “Tư liệu không còn tồn tại”. QR không biết vẫn trả 404.
+
+CSRF: GET /api/auth/delete-csrf.php chỉ admin lấy được token gắn user và PHP session; cache no-store. DELETE cần Bearer admin, cookie phiên PHP, header X-CSRF-Token và Origin đúng. JavaScript apiDelete tự lấy token; không dùng GET để xóa. API thiếu quyền trả 401/403; thiếu/sai CSRF hay Origin trả 403. Kiểm tra CSRF áp dụng cả xóa tệp đính kèm.
+
+Triển khai sau khi khôi phục DB cũ:
+1. Sao lưu DB/uploads.
+2. docker compose up -d --build --no-deps web
+3. docker compose exec -T web php /var/www/html/du_an_van_hoa/database/migrations/20261127_deleted_qr.php
+Migration chạy lại được, chỉ thêm bảng dấu QR. Nếu chưa có bảng, transaction xóa tư liệu thất bại và rollback (không xóa một phần).
+
+Sao lưu trước sửa: _private_backups/delete-admin-20261127/source.zip, database.sql, uploads.zip, before.json, protected.json. Bản sao DB riêng tư, không gửi công khai.

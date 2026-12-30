@@ -1,0 +1,33 @@
+CẬP NHẬT QUẢN TRỊ, QR VÀ ĐÓNG GÓP – 01/12/2026
+
+NGÀY GIỜ TẠO
+Năm danh sách Tư liệu/Dân tộc/Chủ đề/Người dùng/Mã QR có cột Ngày giờ tạo, dd/MM/yyyy HH:mm tại Asia/Ho_Chi_Minh. Dùng created_at đang có; SQL kết nối +07:00, frontend chỉ định múi giờ khi format, không phụ thuộc múi giờ máy người xem. Ngày thiếu/0000/không hợp lệ hiển thị Chưa ghi nhận.
+Ngày tạo do DEFAULT CURRENT_TIMESTAMP phía DB; API không nhận created_at khi thêm/sửa. Không gán lại ngày cũ. Thứ tự quản trị created_at DESC, id DESC trước LIMIT/OFFSET; danh mục/tư liệu chỉ dùng thứ tự này khi gọi admin_order=created có quyền. Không thay thứ tự công khai. Người dùng lọc/tìm kiếm phía API trước phân trang.
+
+QR KHI XUẤT BẢN
+Hàm chung api/helpers/qr_publication.php phục vụ tạo và xuất bản ngay, POST action=publish, action=approve, PUT trạng thái da_xuat_ban. POST tạo mới có publish_now=true hoặc trang_thai=da_xuat_ban dành admin. Nút Xuất bản trên hồ sơ chưa lưu tạo/xuất bản/cấp QR trong cùng request/transaction. Form sửa có Xem QR; Chuyển về nháp giữ QR nhưng trang tra cứu không mở nội dung công khai nữa.
+Transaction khóa tư liệu FOR UPDATE, kiểm tra QR tem_bao_tang đang hoạt động; tái sử dụng mã này dù kích thước tem cũ khác. Khi thiếu thì cấp mặc định tem_bao_tang 60x90mm, token qr_ ngẫu nhiên, đường dẫn tra cứu theo SITE_BASE_URL và cơ chế QR hiện tại. Xuất bản/QR/audit commit hoặc rollback cùng nhau. Không gọi TTS, tải video hoặc tạo audio trong luồng xuất bản.
+Công cụ QR thủ công vẫn hoạt động, cũng khóa bản ghi cha và tái sử dụng QR cùng kiểu/kích thước đang hoạt động để tránh nhấn lặp tạo trùng. SVG/PNG/in sử dụng js/vendor/qrcode.js hiện có. Không đổi token, trạng thái in hay log của QR cũ.
+Thu hồi: thao tác cũ Xóa QR nay là Thu hồi, ghi revoked_at và giữ token/log/print state. Mã đã thu hồi trả HTTP 410 và không được kích hoạt lại. Xuất bản lại khi chỉ có QR đã thu hồi tạo token mới. Trang tra cứu và API vẫn kiểm tra trạng thái xuất bản/FPIC trước khi cung cấp nội dung. Xóa cả tư liệu vẫn theo cơ chế xóa tư liệu đã có.
+Tác vụ kiểm tra/bổ sung mặc định có thể chạy nhiều lần:
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/backfill_published_qr.php
+Đợt này giữ 9 QR cũ, thêm 5 tem mặc định cho tư liệu 18/20/21/22/23 vốn có QR kiểu khác; 15/19 tái sử dụng tem mặc định. Lần chạy lại thêm 0 mã.
+
+ĐÓNG GÓP
+Trang chủ > Gửi đóng góp > dong-gop.php. Họ tên/email tùy chọn, tiêu đề và nội dung bắt buộc, nguồn URL tùy chọn. Chỉ văn bản/liên kết, không upload. Không cần tài khoản hay ứng dụng email; xác nhận sau khi lưu DB. Hiện tại cần JavaScript; trang có hướng dẫn email nếu JavaScript tắt.
+Giới hạn: tên 100, email 254, tiêu đề 200, nội dung 10000, URL 2048 ký tự. URL chỉ HTTP/HTTPS không chứa user/password. Không tự truy cập URL. Honeypot phải trống; CSRF gắn PHP session + Origin; nonce lưu idempotent bằng unique request_key và hash payload. Nhấn nhiều lần hoặc gửi lại cùng nội dung/nonce chỉ ghi một đóng góp. Nonce đã dùng với nội dung khác trả 409, cần mở form mới.
+Tần suất: tối đa 5 đóng góp khác nhau / 10 phút trên địa chỉ kết nối tới máy chủ; dùng khóa DB theo bucket hash, không lưu IP thô. Khi vượt giới hạn trả 429 + Retry-After. Request trùng không tiêu thêm lượt. Dữ liệu sai/honeypot/CSRF không được lưu. Không gửi email, không tự đăng thành tư liệu.
+Quản trị > Đóng góp: mới nhất trước, tìm/lọc, xem chi tiết, Đã xem/Đã xử lý, xóa có xác nhận. Chỉ admin xem/đổi/xóa thông tin liên hệ và nội dung. Hiển thị dữ liệu bằng escaping/textContent; nguồn URL hiển thị văn bản, không tự mở.
+Footer dùng email liên hệ mẫu contact@example.com và điện thoại mẫu 0000000000 (cập nhật trong includes/public-footer.php khi triển khai).
+
+MIGRATION / CHẠY
+Sao lưu đã có trong _private_backups/lecturer-20261201/: source.zip, database.sql, uploads.zip, before.json, protected.json. DB riêng tư, không gửi công khai.
+Migration 20261201_admin_qr_contributions.php thêm qr_registry.revoked_at NULL, bảng dong_gop và dong_gop_limits. Không thêm/ghi lại created_at của bảng cũ. Chạy lại được.
+Khi triển khai/khôi phục DB cũ:
+docker compose up -d --build --no-deps web
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/migrations/20261201_admin_qr_contributions.php
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/backfill_published_qr.php
+Trong lần nâng cấp này migration và backfill đã chạy.
+
+KIỂM THỬ
+Dữ liệu tạm đã dọn; báo cáo và ảnh ở deliverables/lecturer-20261201/. Đã thử tạo/sửa ngày và thứ tự, phân trang khi trùng thời gian, 8 publish đồng thời, lưu/xuất bản lại, về nháp, thu hồi, rollback khi QR lỗi bằng kết nối PDO kiểm thử, form khách, nonce lặp, độ dài/email/URL/honeypot/CSRF/spam, admin xem/đổi trạng thái/xóa, giao diện desktop và điện thoại. Giữ nội dung/tài khoản/media/QR/log gốc; chỉ có 5 QR mặc định mới theo yêu cầu backfill.

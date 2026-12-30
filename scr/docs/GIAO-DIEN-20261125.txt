@@ -1,0 +1,85 @@
+DI SẢN SỐ — BÀN GIAO GIAO DIỆN NGÀY 25/11/2026
+
+MỞ BẢN MỚI
+Đã dựng và chạy bản mới bằng Docker tại:
+http://localhost:8082/du_an_van_hoa/
+
+Từ thư mục gốc dự án, chạy lại sau khi thay đổi mã nguồn:
+docker compose up -d --build --no-deps web
+
+Lệnh trên dựng lại riêng dịch vụ web, dùng .env, cơ sở dữ liệu và các volume đang có.
+Dockerfile và compose.yaml không thay đổi. Không nhập lại SQL, không tạo lại volume.
+Nếu trình duyệt đang mở bản cũ, tải lại bằng Ctrl+F5.
+
+SAO LƯU
+_private_backups/ui-20261125/
+Đã sao lưu 17 file trước khi sửa; files.txt ghi danh sách gốc.
+Một số file đã sao lưu nhưng không cần sửa: js/api.js, ho-so.php, quen-mat-khau.php.
+Ảnh trước/sau và báo cáo trình duyệt: _private_backups/ui-review/.
+Các thư mục sao lưu và tests đã được loại khỏi Docker image bởi .dockerignore có sẵn.
+
+FILE ĐÃ THAY ĐỔI
+1. index.php
+   Giới thiệu ngắn, một nút chính Khám phá tư liệu, form tìm kiếm gửi q thật.
+   Ảnh nổi bật, tên tư liệu và số lượng lấy từ API; không chồng nhãn lên ảnh.
+2. kho-tu-lieu.php, tim-kiem.php
+   Khung giao diện chung, ô tìm kiếm, liên kết tới trình dựng thẻ dùng chung.
+3. chi-tiet-tu-lieu.php
+   Chiều rộng đọc, phân cấp tiêu đề, ảnh xem kích thước gốc, trình phát có nhãn.
+   Thu gọn Dublin Core, ghi nguồn theo dữ liệu, thêm tư liệu cùng dân tộc/chủ đề.
+   Liên kết QR chỉ xuất hiện khi hồ sơ đã có mã QR.
+4. dan-toc.php, chu-de.php
+   Đồng bộ menu/chân trang và thẻ tư liệu liên quan.
+   Bỏ số liệu mẫu, nhãn chứng nhận và mô tả vượt quá chức năng thực tế.
+5. gioi-thieu.php
+   Mô tả chức năng tra cứu, tệp tư liệu, quyền truy cập và luồng biên mục hiện có.
+6. dang-nhap.php, dang-ky.php
+   Đồng bộ giao diện và sửa phần giới thiệu/nhãn gây hiểu nhầm về xác nhận học thuật.
+   Giữ nguyên bộ xử lý form, trường dữ liệu, API đăng nhập/đăng ký và Google Auth.
+7. tra-cuu-qr.php
+   Cho phép hiển thị ảnh tư liệu có đường dẫn uploads/ đang được lưu trong dữ liệu.
+8. css/site-fixes.css
+   Giao diện công khai 16px; khung tối đa 1280px; menu một dòng và menu thu gọn.
+   Thẻ, vùng đọc, ảnh, âm thanh, trạng thái rê chuột/bàn phím và responsive.
+   Hạn chế chuyển động, tôn trọng prefers-reduced-motion.
+9. js/public-shell.js
+   Điều hướng hiện hành, liên kết bỏ qua menu, menu điện thoại, Escape/nhấp ngoài.
+   Dữ liệu trang chủ và bộ lọc chủ đề lấy từ API đang có.
+10. js/archive-browser.js
+    Dùng thẻ chung; giữ sắp xếp trên URL khi tải lại; bỏ kết quả truy vấn cũ khi lọc nhanh.
+11. api/tu-lieu/index.php
+    Bổ sung đoạn mô tả tối đa 600 ký tự và ID danh mục vào phản hồi danh sách.
+    Sửa tìm kiếm tên ngắn/tên có gạch nối bằng truy vấn tham số, tìm các từ nhập theo nghĩa đen.
+    Không đổi bảng, cột, bản ghi tư liệu hay quy tắc phân quyền.
+
+FILE MỚI
+js/archive-cards.js — thẻ chung: ảnh/tiêu đề có liên kết, dân tộc/chủ đề, trích mô tả.
+tests/ui-review.cjs — kiểm tra Chrome ẩn; không tạo/sửa/xóa hồ sơ hoặc tài khoản.
+docs/GIAO-DIEN-20261125.txt — tài liệu này.
+Các script hỗ trợ sửa và ảnh kiểm tra được lưu riêng trong _private_backups/ui-review/.
+
+KẾT QUẢ KIỂM TRA
+- Qua kiểm tra cú pháp tất cả PHP ở thư mục gốc và API tư liệu; JavaScript đã kiểm tra cú pháp.
+- Zoom 100%, kích thước 320, 390, 768, 1024, 1280, 1440px; không tràn ngang hoặc menu xuống dòng.
+- Trang chủ, kho, chi tiết, dân tộc, chủ đề, giới thiệu, đăng nhập có ảnh kiểm tra.
+- Tìm từ trang chủ; lọc chủ đề trang chủ; lọc dân tộc + chủ đề trong kho; lưu sắp xếp khi tải lại.
+- Rô-băm, Rô băm, lanh, Khèn trả về tư liệu phù hợp; từ khóa không tồn tại và % trả kết quả rỗng.
+- Bấm ảnh mở chi tiết; chọn tiêu đề bằng phím Tab/Enter; hiện tư liệu liên quan từ API.
+- Ảnh HTTP 200; MP3 HTTP 206 theo yêu cầu byte-range; đọc được thời lượng 30.848 giây.
+- Đã phát, dừng và tua MP3 đến giây 5 bằng trình phát trình duyệt.
+- QR đang có mở đúng tư liệu; QR không hợp lệ và ID không tồn tại được xử lý.
+- Đăng nhập bằng tài khoản kiểm thử sẵn có chuyển đến quản trị; menu tài khoản điện thoại và đăng xuất hoạt động.
+- Không có ngoại lệ JavaScript trong lượt kiểm tra đầy đủ.
+
+PHẠM VI KIỂM TRA
+Điện thoại được mô phỏng bằng Chrome, chưa thử trên thiết bị vật lý.
+Đã kiểm tra đăng nhập email/mật khẩu; không thực hiện vòng đăng nhập Google.
+Không sửa .env, cấu hình đăng nhập, uploads hoặc dữ liệu nội dung trong cơ sở dữ liệu.
+Các lượt xem, lượt quét QR và phiên đăng nhập phát sinh theo hành vi bình thường khi kiểm thử.
+Ảnh và nội dung lịch sử sử dụng nguyên dữ liệu đang có; không tạo ảnh, số liệu hay chứng nhận mới.
+
+CHẠY LẠI KIỂM TRA (WINDOWS, CÓ NODE VÀ CHROME)
+node tests/ui-review.cjs
+node tests/ui-review.cjs --copy-only
+Kết quả đầy đủ: _private_backups/ui-review/after/report.json
+Kiểm tra phần chữ cuối: _private_backups/ui-review/copy-check/report.json

@@ -1,0 +1,28 @@
+ẢNH ĐÍNH KÈM ĐÓNG GÓP – 01/12/2026
+
+Khách dùng dong-gop.php, mục Hình ảnh đính kèm (không bắt buộc) dưới Liên kết nguồn tham khảo. Tối đa 5 JPEG/PNG/WebP, tối đa 2 MiB mỗi ảnh (2.097.152 byte). Xem trước, bỏ từng ảnh, chọn thêm khi chưa đủ 5. Nguồn ảnh/người chụp là thông tin tùy chọn, tối đa 1000 ký tự; không tự suy ra tác giả hoặc giấy phép.
+Vẫn gửi chỉ văn bản được. Nội dung đã nhập và ảnh đã chọn giữ nguyên khi gửi lỗi; lỗi theo từng ảnh hiện dưới tên ảnh. Ghi chú quyền chia sẻ và ghi chú cuối form đã cập nhật đúng yêu cầu.
+
+MÁY CHỦ VÀ GIỚI HẠN
+PHP hiện upload_max_filesize=10M, post_max_size=16M, max_file_uploads=20. 5 ảnh × 2 MiB cùng văn bản nhỏ hơn 16M. API chặn tổng request ở 12 MiB, vẫn chừa khoảng 2 MiB cho phần văn bản/multipart so với 10 MiB ảnh tối đa.
+Mỗi ảnh: kiểm tra is_uploaded_file, lỗi upload, dung lượng, phần mở rộng, MIME thực bằng finfo, kích thước bằng getimagesize và giải mã raster bằng GD. Tối đa 6000 px mỗi chiều và 12 triệu điểm ảnh. Chỉ JPEG/PNG/WebP; PHP/SVG/tệp giả ảnh không được lưu.
+Chống spam hiện có: CSRF + Origin + PHP session, honeypot, tối đa 5 đóng góp khác nhau / 10 phút. Thêm hạn mức upload riêng 30 MiB / 10 phút và tối đa 20 request multipart / 10 phút theo địa chỉ kết nối máy chủ đã hash. Hạn mức dung lượng tính cả lần gửi tệp lỗi và retry để tránh lạm dụng, trả 429 + Retry-After khi vượt. Không lưu IP thô.
+
+LƯU TRỮ RIÊNG TƯ
+Bảng dong_gop thêm nguon_anh NULL, ảnh nằm trong bảng con dong_gop_anh với FK tới dong_gop ON DELETE CASCADE. Không dùng tep_dinh_kem vì bảng đó bắt buộc gắn tu_lieu_id; không ghép ảnh vào tư liệu hoặc nội dung công khai.
+Đường dẫn uploads/contributions/<tên ngẫu nhiên>.jpg|png|webp. Apache + .htaccess chặn toàn bộ truy cập trực tiếp và tắt ExecCGI. API chỉ đọc bằng readfile với MIME cho phép, không thực thi tệp. Không đưa đường dẫn ảnh vào response gửi thành công cho khách.
+Ảnh quản trị: /api/dong-gop/?action=image&image_id=... kiểm tra tài khoản active, phiên còn hạn và vai_tro=admin qua Bearer hoặc cookie heritage_session. Khách 401; reviewer/scholar/reader 403. Header private,no-store và nosniff. ID/metadata/nội dung chỉ admin lấy được.
+Admin Đóng góp > Xem chi tiết: ảnh thu nhỏ, nguồn ảnh, bấm xem lớn; đóng bằng nút Đóng ảnh × hoặc Escape. Không có ảnh thì không hiện khung ảnh.
+
+NHẤT QUÁN VÀ DỌN TỆP
+Xác thực mọi ảnh trước khi chuyển vào thư mục lưu. Tệp không hợp lệ không tạo bản ghi hoặc ảnh lưu dở. Lưu đóng góp và tất cả dòng ảnh trong một transaction; khi lỗi lưu, rollback và xóa các tệp mới đã chuyển trong request. PHP tự dọn các tệp upload tạm của request khi kết thúc.
+Nonce idempotency hiện có nay bao gồm nội dung, nguồn và hash/định dạng/tên của từng ảnh. Retry cùng nonce/nội dung/ảnh không thêm bản ghi hoặc tệp; thay nội dung/ảnh với nonce đã dùng trả 409.
+Xóa đóng góp có xác nhận; transaction khóa bản ghi và lấy đường dẫn, xóa cha cùng dòng ảnh qua FK rồi dọn tệp riêng do hệ thống quản lý sau commit. Kiểm tra tham chiếu trước khi xóa vật lý; không xóa tệp gốc hoặc tệp còn nơi khác dùng. Lỗi dọn tệp được ghi log và giữ tệp riêng tư, không xóa nhầm tệp khác.
+
+TRIỂN KHAI
+Đã sao lưu _private_backups/contribution-images-20261201/source.zip, database.sql, uploads.zip, before.json, protected.json; đây là DB riêng tư.
+Migration mới database/migrations/20261201_contribution_images.php chạy lại được; thêm nguon_anh, dong_gop_anh và dong_gop_upload_limits, không đổi dữ liệu cũ.
+Khi triển khai/khôi phục DB cũ:
+docker compose up -d --build --no-deps web
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/migrations/20261201_contribution_images.php
+Kết quả kiểm tra và ảnh chụp: deliverables/contribution-images-20261201/.

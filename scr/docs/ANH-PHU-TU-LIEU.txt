@@ -1,0 +1,24 @@
+ẢNH PHỤ CỦA TƯ LIỆU – 29/11/2026
+
+Trong form thêm/sửa tư liệu, mục Ảnh phụ của tư liệu nằm ngay dưới ảnh chính. Lưu hồ sơ trước khi thêm ảnh phụ.
+Chọn nhiều JPEG/PNG/WebP, tối đa 10 MB mỗi ảnh, bấm Tải các ảnh đã chọn. Giao diện tải lần lượt từng tệp (một POST mỗi ảnh), hiện tiến độ và lỗi từng tệp. Không giới hạn số lượng ảnh theo tư liệu. Có thể chọn thêm ở lần sau; ảnh đã lưu được giữ.
+Chú thích (255 ký tự) và nguồn ảnh (1000 ký tự) là tùy chọn. Không có thông tin thì để trống; hệ thống không tự gán giấy phép/tác giả. Nút Lên/Xuống đổi thứ tự, bấm Lưu chú thích và thứ tự ảnh hoặc Lưu hồ sơ. Mở lại form vẫn có thông tin đã lưu.
+Xóa ảnh phụ có xác nhận, chỉ xóa riêng bản ghi ảnh phụ. Không đổi ảnh chính. Tệp còn được bản ghi khác tham chiếu được giữ. Upload ảnh và xóa ảnh có hiệu lực ngay; chú thích/thứ tự lưu riêng hoặc cùng nút lưu hồ sơ.
+
+Chỉ trang chi tiết hiển thị ảnh phụ. Desktop: dưới Video tư liệu trong cột media bên trái; không video thì dưới media chính. Điện thoại: một cột, theo sau video/media và trước bài viết. Ảnh giữ tỷ lệ nguyên, không cắt bằng cover. Không có ảnh thì không sinh khung. Bấm ảnh mở hộp xem lớn, đóng bằng Đóng ảnh × hoặc Escape; hỗ trợ bàn phím và lấy lại tiêu điểm theo dialog chuẩn trình duyệt.
+Trang chủ/carousel/kho/tìm kiếm/thẻ liên quan tiếp tục dùng anh_chinh; ảnh phụ không bao giờ làm ảnh đại diện dự phòng. Các ảnh đính kèm cũ giữ nguyên, không tự chuyển vai trò.
+
+SCHEMA
+Tận dụng tep_dinh_kem. Migration thêm vai_tro_anh VARCHAR(20) NULL và nguon_anh VARCHAR(1000) NULL; ảnh phụ mới có vai_tro_anh='anh_phu'. Chú thích dùng chu_thich_file có sẵn. Thu_tu mở rộng INT UNSIGNED để không dùng dãy cột/số lượng ảnh cố định. Các giá trị cũ và FK giữ nguyên.
+
+QUYỀN / LƯU TRỮ
+POST/PUT/DELETE /api/anh-phu/ chỉ admin, cần Bearer, PHP session, X-CSRF-Token và Origin đúng; dùng cùng cơ chế CSRF hiện có. Chú thích, nguồn, thứ tự và xóa dùng transaction; thay đổi ảnh không cập nhật anh_chinh.
+Ảnh lưu tại uploads/supplementary/<tên ngẫu nhiên>.jpg|png|webp, Apache và .htaccess chặn truy cập trực tiếp. API đọc ảnh kiểm tra tư liệu có xuất bản và quyền FPIC, chấp nhận Bearer hoặc cookie heritage_session giống luồng phát media hiện có. Ảnh trả Cache-Control: private, no-store và nosniff. Ảnh nháp không xem được nếu không có quyền; ảnh hạn chế quyền kiểm tra quyền trước khi trả nội dung.
+Máy chủ kiểm tra is_uploaded_file, dung lượng, phần mở rộng, MIME thực, kích thước <=20 triệu điểm ảnh và giải mã ảnh thực bằng GD. SVG/PHP/tệp giả ảnh bị từ chối. Tệp cũ không bị chuyển hay dời vị trí.
+Ảnh phụ không trộn vào tep_dinh_kem công khai thông thường: GET chi tiết có mảng anh_phu riêng; action=files và tep_dinh_kem chỉ giữ tệp thường. Nút xóa tệp thường không được dùng để xóa nhầm ảnh phụ.
+
+TRIỂN KHAI
+Đã dựng lại riêng web và chạy migration. Khi khôi phục DB cũ:
+docker compose up -d --build --no-deps web
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/migrations/20261129_supplementary_images.php
+Migration chạy lại được. Cần backup trước. Bản sao trước sửa: _private_backups/gallery-20261129/source.zip, database.sql, uploads.zip, before.json, protected.json. Đây là DB riêng tư.

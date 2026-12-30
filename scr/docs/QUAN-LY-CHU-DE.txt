@@ -1,0 +1,31 @@
+QUẢN LÝ CHỦ ĐỀ
+
+Mở Quản trị > Chủ đề (admin/quan-ly-chu-de.php). Chỉ tài khoản admin được vào trang, thêm/sửa chủ đề và tải ảnh.
+
+1. Bấm Thêm chủ đề, nhập mã (chữ thường không dấu, số, gạch ngang/gạch dưới), tên, loại hình, mô tả và trạng thái; bấm Thêm chủ đề.
+2. Chọn ảnh từ máy để xem trước, rồi bấm Tải ảnh lên. Cần lưu chủ đề trước khi tải ảnh. Ảnh được lưu ngay sau khi tải lên.
+3. Để thay ảnh: chọn tệp khác và tải lên. Ảnh cũ không bị xóa tự động.
+4. Bấm Sửa trong danh sách để mở lại. Lưu thay đổi để cập nhật tên/mô tả/loại hình/trạng thái.
+5. Tạm ẩn loại chủ đề khỏi danh mục công khai và lựa chọn cho tư liệu mới. Các tư liệu cũ vẫn giữ ID chủ đề và liên kết; có thể sửa tư liệu mà giữ nguyên chủ đề đã ẩn.
+6. Không có thao tác xóa vĩnh viễn trong giao diện. API DELETE từ chối chủ đề đang có tư liệu (409); nếu chưa có tư liệu, API chỉ ẩn, không xóa bản ghi.
+
+Ảnh: JPEG, PNG, WebP; tối đa 10 MB và 20 triệu điểm ảnh. Máy chủ kiểm tra phần mở rộng, MIME thực, kích thước, nội dung ảnh và tệp upload hợp lệ; tên tệp ngẫu nhiên trong uploads/topics/. Không nhận SVG/PHP.
+
+Đếm tư liệu công khai: trang_thai = da_xuat_ban VÀ cap_do_truy_cap = open_access. Số tham chiếu trong quản trị tính mọi tư liệu để phục vụ kiểm tra liên kết.
+
+Schema chu_de hiện có đã đủ trường, không cần migration. Các ID/mã chủ đề cũ không được tạo lại.
+
+API:
+GET /api/chu-de/ (công khai, chủ đề đang hiển thị)
+GET /api/chu-de/?id=... (chủ đề ẩn chỉ admin xem)
+GET /api/chu-de/?trang_thai=-1&q=...&page=1&per_page=20 (admin)
+POST /api/chu-de/ (JSON, admin)
+PUT /api/chu-de/?id=... (JSON, admin)
+POST /api/chu-de/?id=...&action=upload-image (multipart, trường image, admin)
+DELETE /api/chu-de/?id=... (admin, không xóa vĩnh viễn)
+
+Dựng lại riêng web từ thư mục dự án:
+docker compose up -d --build --no-deps web
+
+Sao lưu trước thay đổi: _private_backups/topics-admin-20261126/
+database.sql: DB đầy đủ; uploads.zip: uploads; source/: file trước sửa; before.json: schema/chủ đề/tư liệu/tệp trước sửa; protected.json: hash cấu hình và tệp bảo vệ. Đây là bản sao riêng tư, không gửi công khai.

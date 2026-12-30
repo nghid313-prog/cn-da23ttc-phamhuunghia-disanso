@@ -1,0 +1,31 @@
+QUẢN LÝ VIDEO LIÊN KẾT
+
+Trong Quản lý tư liệu, mở hoặc tạo hồ sơ, tìm mục “Video liên kết”.
+Bấm “Thêm video liên kết”, nhập URL HTTPS, tiêu đề, nguồn/tài khoản, ngày đăng và chú thích.
+Thông tin chưa rõ có thể để trống; URL là bắt buộc. Ngày đăng không bắt buộc.
+Bấm “Lưu hồ sơ” để lưu cả việc thêm, sửa hoặc xóa liên kết. Mở lại hồ sơ sẽ có đủ dữ liệu đã lưu.
+Có thể lưu tối đa 20 video trong một tư liệu. Video chỉ mở tại nguồn, không được tải về hay nhúng.
+dc:relation tiếp tục dùng cho liên kết liên quan chung; không phải trường video.
+Phần “Video tải lên” và các tệp MP4 cũ vẫn hoạt động như trước.
+
+DỮ LIỆU / API
+Các video lưu trong cột JSON tu_lieu.video_lien_ket.
+GET /api/tu-lieu/?id=... trả video_lien_ket dưới dạng mảng.
+POST /api/tu-lieu/ và PUT /api/tu-lieu/?id=... nhận video_lien_ket:
+[{"url":"https://example.org/video","title":"Tiêu đề","source":"Nguồn / tài khoản","published_date":null,"caption":"Chú thích"}]
+Ngày có dạng YYYY-MM-DD hoặc null. Mảng rỗng [] xóa tất cả liên kết; bỏ qua trường video_lien_ket khi PUT sẽ giữ các video đang có.
+Quyền ghi theo quyền quản lý tư liệu hiện có; video của bản nháp hoặc tư liệu hạn chế không được mở qua API nếu người xem không đủ quyền.
+Tiêu đề, nguồn và chú thích hiển thị như văn bản, không thực thi HTML. HTTPS được kiểm tra ở máy chủ; không có yêu cầu tải video từ máy chủ.
+
+CHUYỂN DỮ LIỆU CŨ
+Migration database/migrations/20261126_linked_videos.php đã được chạy cho DB hiện tại sau khi sao lưu.
+Các liên kết video được nhận diện trước đây và URL Facebook đã lưu ở bài 23 đã được chuyển từ dc:relation sang video_lien_ket.
+URL gốc và toàn bộ metadata cũ còn trong legacy_metadata của phần tử JSON để không mất thông tin khi chuyển.
+Facebook bài 23 chưa có tiêu đề/ngày đăng/chú thích được xác minh, nên các trường này để trống. Giao diện dùng nhãn chung “Video liên kết”, không tự đặt tên hoặc xác nhận địa điểm quay.
+assets/video-sources.json được giữ làm dữ liệu lịch sử cho migration; trang quản trị/API/trang chi tiết không còn đọc tệp đó để quyết định hiển thị video.
+
+DOCKER
+DB đang chạy đã có cột mới, chỉ cần: docker compose up -d --build --no-deps web
+Nếu phục hồi DB cũ chưa có trường video, sao lưu trước rồi chạy:
+docker compose exec -T web php /var/www/html/du_an_van_hoa/database/migrations/20261126_linked_videos.php
+Migration chỉ chạy bằng CLI, có thể chạy lại nếu chưa có dữ liệu cần chuyển; không tự chạy trong mỗi yêu cầu web.
