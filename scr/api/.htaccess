@@ -1,0 +1,37 @@
+Options -Indexes
+<IfModule php_module>
+    php_value post_max_size 16M
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+RewriteEngine On
+RewriteBase /du_an_van_hoa/api/
+
+# Cho phép CORS preflight tới tất cả endpoint
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=204,L]
+
+# Route dan-toc
+RewriteRule ^dan-toc/?$   dan-toc/index.php [L,QSA]
+
+# Route chu-de
+RewriteRule ^chu-de/?$    chu-de/index.php  [L,QSA]
+
+# Route tu-lieu
+RewriteRule ^tu-lieu/?$   tu-lieu/index.php [L,QSA]
+
+# Route auth (login/register/logout/me)
+RewriteRule ^auth/delete-csrf\.php$ - [L]
+RewriteRule ^auth/(.+)$   auth/index.php    [L,QSA]
+
+# Route qr
+RewriteRule ^qr/?$        qr/index.php      [L,QSA]
+
+# Route nguoi-dung
+RewriteRule ^nguoi-dung/?$ nguoi-dung/index.php [L,QSA]
+
+# Approved account photos are public; pending photos are served only by this API.
+RewriteRule ^avatar/?$ avatar/index.php [L,QSA]
+
+# Route thong-ke
+RewriteRule ^thong-ke/?$  thong-ke/index.php [L,QSA]

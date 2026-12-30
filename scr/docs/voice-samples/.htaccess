@@ -1,0 +1,3 @@
+<FilesMatch "^id15-(viettel|piper|espeak)\.mp3$|^id15-(viettel-)?excerpt\.txt$">
+    Require all denied
+</FilesMatch>
