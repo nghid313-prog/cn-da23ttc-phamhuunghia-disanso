@@ -1,0 +1,7 @@
+.env
+.git
+_private_backups
+docker-data
+uploads
+tests
+*.log
